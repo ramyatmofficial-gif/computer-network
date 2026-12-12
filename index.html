@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Networks revision</title>
+<meta name="claude:search" content="An interactive revision lesson for the Class 12 Informatics Practices chapter on computer networks. Students answer a warm-up question, review concept recap cards with clickable topology diagrams and a URL explorer, then take a revision test of MCQs, assertion-reason, case-based and competency-based questions. At the end they get a personal score report and a badge they can download. Also known as a revision quiz, practice test or networking study guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#4a5a62,#a9b7be);--red:#e3120b;--sl:light-dark(#2e6f8e,#7fb6cf);--pn:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d3dbe0,#2b3c45);--ok:light-dark(#1d7a4c,#5cc794);--bad:light-dark(#c0170e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .4em;font-weight:700}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+.btn{min-height:44px;padding:10px 20px;border-radius:6px;border:0;background:var(--red);color:#fff;font-weight:600}.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.tab-mark{background:var(--red);color:#fff;font-weight:700;padding:6px 10px;font-size:14px;border-radius:0 0 4px 4px;align-self:flex-start;white-space:nowrap}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.tabs button{background:none;border:0;color:var(--mut);padding:10px 14px;min-height:44px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-current=true]{color:var(--ink);border-color:var(--red)}
+</style>
+<header class="top"><div class="wrap">
+  <span class="tab-mark">IP · Class XII</span>
+  <nav class="tabs" aria-label="Lesson parts">
+    <button data-v="starter">1 Warm-up</button>
+    <button data-v="recap">2 Recap</button>
+    <button data-v="test">3 Revision test</button>
+    <button data-v="report">4 My report</button>
+  </nav>
+</div></header>
+
+<!-- ============ STARTER ============ -->
+<style>
+.hero{background:var(--pn);padding:36px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:34em}
+.net svg{width:100%;height:auto;display:block}
+.net text{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.net .ln{stroke:var(--sl);stroke-width:2.5;fill:none}
+.net .wan{stroke:var(--red);stroke-dasharray:6 6}
+.net .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.net .tag{font:700 11px Inter,sans-serif;fill:var(--red)}
+.sq{background:var(--bg);border-left:5px solid var(--red);padding:20px 22px;margin-top:22px;border-radius:0 8px 8px 0}
+.sq b.k{display:block;font-size:13px;color:var(--red);margin-bottom:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.opt{min-height:48px;text-align:left;padding:12px 14px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px}
+.opt:hover{border-color:var(--sl)}
+.opt.sel{border-color:var(--sl);background:color-mix(in srgb,var(--sl) 14%,var(--bg))}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.trace{display:none;margin-top:14px}.trace.on{display:block}
+.hops{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.hop{background:var(--pn);padding:6px 10px;border-radius:4px;font-size:14px;font-weight:600}
+.hop.n{background:none;color:var(--red);font-weight:700;padding:0 2px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section id="v-starter" class="view">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Computer Networks: one-period revision</h1>
+      <p class="lead">Chapter 5 from your Preeti Arora textbook in four steps: a warm-up question, a concept recap, a revision test with board-style questions, and your own report with a badge.</p>
+      <div class="sq" id="starter">
+        <b class="k">Warm-up question</b>
+        <div>You're at home in Sharjah. Your phone, laptop and smart TV all use the flat's Wi‑Fi, and you make a WhatsApp video call to your cousin in Kochi.<br><strong>What type of network is the Wi‑Fi inside your flat?</strong></div>
+        <div class="opts" id="stOpts"></div>
+        <div id="stFb" aria-live="polite"></div>
+        <div class="trace" id="trace">
+          <strong>Now trace the call:</strong>
+          <div class="hops">
+            <span class="hop">Your phone</span><span class="hop n">›</span>
+            <span class="hop">Wi‑Fi LAN</span><span class="hop n">›</span>
+            <span class="hop">Router + modem</span><span class="hop n">›</span>
+            <span class="hop">ISP</span><span class="hop n">›</span>
+            <span class="hop">Internet (WAN)</span><span class="hop n">›</span>
+            <span class="hop">Cousin's ISP and router</span><span class="hop n">›</span>
+            <span class="hop">Cousin's phone</span>
+          </div>
+          <p style="margin:0">Talk to your partner: <em>Which protocol carries the voice? Why does the call reach Kochi even if one route is busy?</em> (Answers: VoIP; the data travels in packets that routers can send along other routes.)</p>
+          <p style="margin-top:12px"><button class="btn" data-go="recap">Go to the recap</button></p>
+        </div>
+      </div>
+    </div>
+    <div class="net" aria-label="Diagram: home LAN with a switch and PCs, connected through a router to the Internet">
+      <svg viewBox="0 0 560 440" id="heroSvg">
+        <path class="ln wan" id="p1" d="M280 120 C 280 60, 420 40, 470 70"/>
+        <path class="ln" id="p2" d="M280 120 L280 220"/>
+        <path class="ln" d="M280 220 L110 330 M280 220 L230 350 M280 220 L340 350 M280 220 L460 330"/>
+        <path class="ln" id="p3" d="M280 220 L460 330"/>
+        <ellipse cx="480" cy="62" rx="70" ry="38" class="box"/>
+        <text x="480" y="60" text-anchor="middle">Internet</text><text x="480" y="78" text-anchor="middle" class="tag">WAN</text>
+        <rect x="225" y="98" width="110" height="44" rx="6" class="box"/><text x="280" y="125" text-anchor="middle">Router</text>
+        <rect x="225" y="198" width="110" height="44" rx="6" class="box"/><text x="280" y="225" text-anchor="middle">Switch</text>
+        <g>
+          <rect x="62" y="330" width="96" height="62" rx="6" class="box"/><text x="110" y="366" text-anchor="middle">Laptop</text>
+          <rect x="182" y="350" width="96" height="62" rx="6" class="box"/><text x="230" y="386" text-anchor="middle">PC</text>
+          <rect x="292" y="350" width="96" height="62" rx="6" class="box"/><text x="340" y="386" text-anchor="middle">Printer</text>
+          <rect x="412" y="330" width="96" height="62" rx="6" class="box"/><text x="460" y="366" text-anchor="middle">Server</text>
+        </g>
+        <text x="40" y="250" class="tag">LAN (star topology)</text>
+        <circle r="7" fill="#e3120b"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="6" fill="#2e6f8e"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+        <circle r="6" fill="#2e6f8e"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+      </svg>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ RECAP ============ -->
+<style>
+.rc{padding:36px 0 60px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0 18px}
+.pills a{flex:none;color:var(--ink);text-decoration:none;background:var(--pn);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+@media(min-width:900px){.pills{position:sticky;top:60px;background:var(--bg);z-index:5}}
+.card{border-top:2px solid var(--ink);padding:24px 0 30px}
+.card .num{color:var(--red);font-weight:700;font-size:14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{background:var(--pn);border-radius:8px;padding:14px 16px}
+.tile b{display:block;margin-bottom:2px}
+.tile p{margin:0;font-size:15px}
+.tile .rem{display:block;margin-top:6px;font-size:13px;color:var(--sl);font-weight:600}
+ul.tick{margin:6px 0 0;padding-left:20px}ul.tick li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;counter-reset:s}
+.step{border-left:3px solid var(--sl);padding:4px 0 4px 14px}
+.step b{display:block;font-size:20px;font-family:"Source Serif 4",serif;color:var(--sl)}
+.rng{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px 14px;align-items:center}
+.rng .bar{height:30px;background:var(--sl);border-radius:4px;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.rng b{font-size:18px}
+.note{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--pn)}
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.topo svg{width:100%;max-width:420px;height:auto;background:var(--pn);border-radius:8px}
+.topo svg line{stroke:var(--sl);stroke-width:3}.topo svg circle{fill:var(--bg);stroke:var(--ink);stroke-width:2}.topo svg .c{fill:var(--red);stroke:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.seg button{min-height:44px;padding:8px 16px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.url{font:600 clamp(15px,2.6vw,22px)/1.6 ui-monospace,Menlo,monospace;display:flex;flex-wrap:wrap;margin:10px 0}
+.url button{border:0;border-bottom:4px solid var(--rule);background:none;color:var(--ink);font:inherit;padding:4px 2px;min-height:44px}
+.url button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.urlinfo{background:var(--pn);padding:12px 16px;border-radius:8px;min-height:60px}
+.err{border:1.5px dashed var(--red);border-radius:8px;padding:12px 16px;margin-top:16px;font-size:15px}
+.err b{color:var(--red)}
+@media(max-width:760px){.g2,.topo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-recap" class="view" hidden><div class="wrap rc">
+  <h2>Concept recap</h2>
+  <p class="note">Sections 5.1 to 5.10. Read each card, try the interactive parts, then take the test.</p>
+  <nav class="pills" aria-label="Recap topics">
+    <a href="#r1">Basics</a><a href="#r2">Evolution &amp; Internet</a><a href="#r3">Terminology</a><a href="#r4">Types</a><a href="#r5">Devices</a><a href="#r6">Topologies</a><a href="#r7">Web services</a><a href="#r8">Browser</a><a href="#r9">Setting up a network</a>
+  </nav>
+
+  <article class="card" id="r1">
+    <span class="num">5.1 – 5.2</span>
+    <h3>A network is two or more devices linked to share data and resources</h3>
+    <p>Devices (computers, printers, phones) are connected by wires or wireless links so they can exchange data and share hardware, software and information.</p>
+    <div class="g2">
+      <div><b style="color:var(--ok)">Advantages</b><ul class="tick">
+        <li>Resource sharing: printers, scanners, storage, Internet connection</li>
+        <li>Faster communication: e-mail, chat, video calls</li>
+        <li>Central storage and backup of data on a server</li>
+        <li>Reduced cost: one licence or device serves many users</li>
+        <li>Access to remote databases (railway, bank, airline booking)</li>
+      </ul></div>
+      <div><b style="color:var(--bad)">Disadvantages</b><ul class="tick">
+        <li>Security threats: hacking, viruses and malware spread easily</li>
+        <li>Setup and maintenance cost (cables, devices, staff)</li>
+        <li>Server or central device failure can stop the whole network</li>
+        <li>Needs skilled administration</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="card" id="r2">
+    <span class="num">5.3 – 5.4</span>
+    <h3>From ARPANET to the Internet, data moves in packets</h3>
+    <div class="steps">
+      <div class="step"><b>1969</b>ARPANET, started by the US Department of Defense, linked a few university computers.</div>
+      <div class="step"><b>1980s</b>NSFNET, set up by the National Science Foundation, a faster network for research and education.</div>
+      <div class="step"><b>1990s</b>The Internet: a worldwide network of networks. The World Wide Web made it popular.</div>
+    </div>
+    <h3 style="margin-top:26px;font-size:19px">How the Internet works</h3>
+    <div class="steps">
+      <div class="step"><b>1</b>Your message is broken into small <strong>packets</strong>.</div>
+      <div class="step"><b>2</b>Each packet carries the source and destination <strong>IP address</strong>.</div>
+      <div class="step"><b>3</b><strong>Routers</strong> pass packets along the best available path, which can differ per packet.</div>
+      <div class="step"><b>4</b>Packets are put back in order at the destination, using <strong>TCP/IP</strong>.</div>
+    </div>
+    <p class="note">Your ISP (Internet Service Provider) connects your home or school network to the Internet.</p>
+  </article>
+
+  <article class="card" id="r3">
+    <span class="num">5.4.1</span>
+    <h3>Terminology you must be able to define</h3>
+    <div class="g3" id="terms"></div>
+  </article>
+
+  <article class="card" id="r4">
+    <span class="num">5.5</span>
+    <h3>Types of networks grow with the area they cover</h3>
+    <div class="rng">
+      <b>PAN</b><div class="bar" style="width:22%">≈ 10 m · Bluetooth, hotspot</div>
+      <b>LAN</b><div class="bar" style="width:45%">Room, building, campus · up to ≈ 1 km</div>
+      <b>MAN</b><div class="bar" style="width:70%">A city · cable TV network, bank branches in one city</div>
+      <b>WAN</b><div class="bar" style="width:100%;background:var(--red)">Countries, continents · the Internet is the largest WAN</div>
+    </div>
+    <div class="err"><b>Commonly made error:</b> two laptops in the same room linked by Bluetooth form a <strong>PAN</strong>, not a LAN. Offices in the same city form a <strong>MAN</strong>; offices in different states or countries form a <strong>WAN</strong>.</div>
+  </article>
+
+  <article class="card" id="r5">
+    <span class="num">5.6</span>
+    <h3>Network devices: know what each one does</h3>
+    <div class="g3" id="devs"></div>
+    <h3 style="margin-top:26px;font-size:19px">Hub vs switch vs router</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Feature</th><th>Hub</th><th>Switch</th><th>Router</th></tr></thead>
+      <tbody>
+        <tr><td>Function</td><td>Broadcasts data to all devices</td><td>Sends data only to the destination device</td><td>Connects different networks, routes data between them</td></tr>
+        <tr><td>Uses</td><td>Nothing (no filtering)</td><td>MAC addresses</td><td>IP addresses</td></tr>
+        <tr><td>Intelligence</td><td>None</td><td>Smart: learns the network layout</td><td>Smartest: finds the best path</td></tr>
+        <tr><td>Cost</td><td>Cheapest</td><td>Moderate</td><td>Most expensive</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="card" id="r6">
+    <span class="num">5.7</span>
+    <h3>Topologies: tap each one to see its layout</h3>
+    <div class="seg" id="topoBtns" role="group" aria-label="Choose a topology"></div>
+    <div class="topo">
+      <svg viewBox="0 0 300 220" id="topoSvg" role="img" aria-label="Topology diagram"></svg>
+      <div id="topoTxt"></div>
+    </div>
+  </article>
+
+  <article class="card" id="r7">
+    <span class="num">5.8</span>
+    <h3>Internet and web services</h3>
+    <p><strong>URL explorer:</strong> tap each part of the address.</p>
+    <div class="url" id="url" role="group" aria-label="URL parts"></div>
+    <div class="urlinfo" id="urlInfo" aria-live="polite">Tap a part of the URL above.</div>
+    <div class="g3" style="margin-top:18px" id="web"></div>
+  </article>
+
+  <article class="card" id="r8">
+    <span class="num">5.9</span>
+    <h3>Web browser: software that fetches and shows web pages</h3>
+    <p>Examples: Google Chrome, Mozilla Firefox, Microsoft Edge, Safari, Opera. (Linux is an operating system, not a browser.)</p>
+    <div class="g3">
+      <div class="tile"><b>Add-ons / extensions</b><p>Small programs that add features to the browser itself, such as ad blockers, video players or a status bar.</p></div>
+      <div class="tile"><b>Plug-ins</b><p>Software that lets the browser run content it can't handle on its own, such as Adobe Acrobat Reader for PDFs. Now mostly replaced by extensions.</p></div>
+      <div class="tile"><b>Cookies</b><p>Small text files a website stores in your browser to remember your visit: login, preferences, items in a cart.</p></div>
+    </div>
+  </article>
+
+  <article class="card" id="r9">
+    <span class="num">5.10</span>
+    <h3>Setting up a network: the rules behind every case-based question</h3>
+    <div class="g3" id="rules"></div>
+    <p style="margin-top:22px"><button class="btn" data-go="test">Start the revision test</button></p>
+  </article>
+</div></section>
+
+<!-- ============ TEST ============ -->
+<style>
+.ts{padding:36px 0 60px}
+.who{max-width:560px;background:var(--pn);padding:24px;border-radius:10px}
+.who label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+.who input{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.plan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.plan span{background:var(--bg);padding:6px 10px;border-radius:4px;font-size:14px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.sec{color:var(--red);font-weight:700}
+.prog{height:8px;background:var(--pn);border-radius:4px;margin:10px 0 20px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.ctx{background:var(--pn);border-radius:8px;padding:14px 18px;margin-bottom:16px;font-size:15px}
+.ctx table{font-size:14px;margin-top:8px}.ctx th{background:var(--bg)}
+.qtext{font-size:19px;font-weight:600;margin:0 0 6px;max-width:46em}
+.src{font-size:13px;color:var(--mut)}
+.qopts{display:grid;gap:10px;margin:16px 0;max-width:760px}
+.navq{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:22px}
+.dots button{width:30px;height:30px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);color:var(--mut);font-size:12px;padding:0}
+.dots button.a{background:var(--sl);color:#fff;border-color:var(--sl)}
+.dots button.cur{outline:2px solid var(--red)}
+.warn{color:var(--bad);font-weight:600}
+</style>
+<section id="v-test" class="view" hidden><div class="wrap ts">
+  <div id="testStart">
+    <h2>Revision test</h2>
+    <div class="who">
+      <p style="margin:0">37 questions, 1 mark each. Questions are from your question bank and board/sample papers. You'll see answers and explanations at the end.</p>
+      <div class="plan"><span>A · MCQ (14)</span><span>B · Assertion–reason (3)</span><span>C · Case-based (10)</span><span>D · Competency-focused (10)</span></div>
+      <form id="whoForm">
+        <label for="nm">Your name</label><input id="nm" autocomplete="name" required>
+        <label for="cls">Class &amp; section</label><input id="cls" placeholder="XII A">
+        <label for="roll">Roll no.</label><input id="roll" inputmode="numeric">
+        <p style="margin-top:18px"><button class="btn" type="submit">Begin test</button></p>
+      </form>
+    </div>
+  </div>
+  <div id="testRun" hidden>
+    <div class="qhead"><span class="sec" id="qSec"></span><span id="qCount" class="note"></span></div>
+    <div class="prog"><i id="qBar" style="width:0"></i></div>
+    <div id="qCtx"></div>
+    <p class="qtext" id="qText"></p>
+    <div class="src" id="qSrc"></div>
+    <div class="qopts" id="qOpts" role="radiogroup"></div>
+    <div class="navq">
+      <button class="btn alt" id="prev">Previous</button>
+      <button class="btn" id="next">Next</button>
+      <span id="qWarn" class="warn" aria-live="polite"></span>
+    </div>
+    <div class="dots" id="dots" aria-label="Jump to question"></div>
+  </div>
+</div></section>
+
+<!-- ============ REPORT ============ -->
+<style>
+.rp{padding:36px 0 60px}
+.rtop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+.big{font:700 clamp(56px,10vw,96px)/1 "Source Serif 4",serif}
+.big small{font-size:.35em;color:var(--mut)}
+#badgeC{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bars{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 60px;gap:8px 12px;align-items:center;font-size:15px}
+.bars .t{height:16px;background:var(--pn);border-radius:3px;overflow:hidden}.bars .t i{display:block;height:100%}
+.rv{border-top:1px solid var(--rule);padding:14px 0}
+.rv .ya{font-size:14px}
+.rv .ex{font-size:14px;color:var(--mut);margin-top:4px}
+.mk{font-weight:700}.mk.y{color:var(--ok)}.mk.n{color:var(--bad)}
+.fil{display:flex;gap:6px;margin:10px 0}
+@media(max-width:760px){.rtop{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-report" class="view" hidden><div class="wrap rp">
+  <div id="noRep"><h2>My report</h2><p>Finish the revision test to see your report and badge.</p><button class="btn" data-go="test">Go to the test</button></div>
+  <div id="rep" hidden>
+    <div class="rtop">
+      <div>
+        <p class="note" id="rWho"></p>
+        <div class="big" id="rScore"></div>
+        <h2 id="rTitle" style="margin-top:10px"></h2>
+        <p id="rMsg"></p>
+        <div class="dl">
+          <button class="btn" id="dlRep">Download report (PDF)</button>
+          <button class="btn alt" id="dlBadge">Download badge (PNG)</button>
+          <button class="btn alt" id="retake">Retake test</button>
+        </div>
+        <p class="note" id="dlNote" aria-live="polite"></p>
+      </div>
+      <canvas id="badgeC" width="900" height="900" aria-label="Your badge"></canvas>
+    </div>
+    <div class="g2" style="margin-top:36px">
+      <div><h3>Section scores</h3><div class="bars" id="rSec"></div></div>
+      <div><h3>Topic-wise performance</h3><div class="bars" id="rTop"></div></div>
+    </div>
+    <div style="margin-top:30px" id="focus"></div>
+    <h3 style="margin-top:30px">Answer review</h3>
+    <div class="fil seg"><button aria-pressed="true" data-f="w">Incorrect only</button><button aria-pressed="false" data-f="a">All questions</button></div>
+    <div id="rList"></div>
+  </div>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+/* ---------- data ---------- */
+const TERMS=[
+ ['Node','Any device connected to a network: computer, printer, phone.'],
+ ['Server','A powerful computer that provides services and resources to other computers.'],
+ ['Client','A computer that requests services from a server.'],
+ ['Host','A computer on the network that has an IP address and offers or uses data.'],
+ ['NIC','Network Interface Card: hardware that connects a computer to a network. Each has a MAC address.'],
+ ['MAC address','48-bit physical address burnt into the NIC by the manufacturer. Unique, cannot change.'],
+ ['IP address','Logical address given to a device on a network. IPv4 is 32-bit, IPv6 is 128-bit.'],
+ ['Protocol','A set of rules for how data is formatted and exchanged, such as TCP/IP, HTTP, FTP.'],
+ ['Channel','The medium that carries data: twisted pair, coaxial cable, optical fibre, radio waves.'],
+ ['Bandwidth','The range of frequencies a channel can carry. Measured in Hz.'],
+ ['Data transfer rate','Amount of data sent per second. Measured in bps, Kbps, Mbps, Gbps.'],
+ ['Packet','A small unit of data with a header (addresses) sent across a network.']
+];
+const DEVS=[
+ ['Modem','Modulator–demodulator. Converts digital signals to analog for telephone lines and back again.','Digital ⇄ analog'],
+ ['Hub','Connects computers in a LAN and broadcasts incoming data to every port.','Dumb, broadcasts'],
+ ['Switch','A "smart hub": sends data only to the intended device using its MAC address.','Smart hub'],
+ ['Repeater','Regenerates and amplifies a weak signal so it can travel further.','Use for cable over 100 m'],
+ ['Router','Connects different networks and forwards packets on the best route using IP addresses.','Routes between networks'],
+ ['Gateway','Joins two networks that use different protocols; the entry and exit point of a network.','Different protocols'],
+ ['NIC','Network card in each computer that connects it to the network.','Has the MAC address'],
+ ['RJ45','8-pin connector at the end of Ethernet (twisted pair) cables.','Ethernet plug']
+];
+const TOPO={
+ Star:{d:'Every node connects to a central hub or switch.',p:['Easy to install and add nodes','One cable fault affects only that node','Easy to find faults'],c:['Central device failure stops the network','Needs more cable than bus']},
+ Bus:{d:'All nodes are joined to one main cable called the backbone, with terminators at both ends.',p:['Least cable, cheap','Easy to extend'],c:['Backbone fault stops the whole network','Hard to find faults; slow with heavy traffic']},
+ Ring:{d:'Each node connects to two neighbours, forming a closed loop. Data travels in one direction.',p:['No collisions','Equal access for all nodes'],c:['One node or link failure can break the ring','Adding nodes disturbs the network']},
+ Mesh:{d:'Every node connects to more than one node, so data has alternate routes.',p:['Very reliable: another route if one link fails','Handles heavy traffic'],c:['Needs a lot of cable','Expensive and complex']},
+ Tree:{d:'Branches arranged in a hierarchy: a root node with child nodes branching downward. A combination of star and bus.',p:['Easy to expand by adding branches','Fault in one branch affects only that branch'],c:['Root or backbone failure affects everything below','More cable and configuration']}
+};
+const URLP=[
+ ['https://','Protocol','Tells the browser how to communicate. HTTPS is secure HTTP (HyperText Transfer Protocol).'],
+ ['www','Sub-domain','Shows the resource is on the World Wide Web server of that domain.'],
+ ['.cbse.gov.in','Domain name','cbse is the organisation, .gov is the type (government), .in is the country code top-level domain. DNS converts it to an IP address.'],
+ ['/newsite/','Directory','The folder on the web server.'],
+ ['index.html','File name','The web page (written in HTML) being requested.']
+];
+const WEB=[
+ ['WWW','World Wide Web: a collection of linked web pages on the Internet, accessed using HTTP. Proposed by Tim Berners-Lee.'],
+ ['Domain name','Easy-to-remember name for an IP address, such as cbse.gov.in. TLDs: .com, .org, .edu, .gov, .net, and country codes like .in, .ae.'],
+ ['URL','Uniform Resource Locator: the complete address of a resource on the web.'],
+ ['E-mail','Sending messages over the Internet. Address format: username@domain. CC sends visible copies; BCC hides other receivers.'],
+ ['Chat','Real-time text communication between users, such as WhatsApp or group chats.'],
+ ['VoIP','Voice over Internet Protocol: carries voice (and video) calls over the Internet. Skype, WhatsApp calls, Zoom.'],
+ ['Website vs web page','A web page is a single document; a website is a collection of related web pages under one domain.'],
+ ['Static vs dynamic','Static pages show the same content to everyone; dynamic pages change content based on the user or time.'],
+ ['Web server','A computer that stores websites and delivers web pages when browsers request them.'],
+ ['Web hosting','A service that rents space on a web server so a website is available on the Internet.']
+];
+const RULES=[
+ ['Server placement','Put the server in the block with the maximum number of computers (80:20 rule: most traffic stays local).'],
+ ['Cable layout','Use a star layout with the server block at the centre, choosing the shortest connections.'],
+ ['Switch / hub','Needed in every block to connect that block\'s computers.'],
+ ['Repeater','Place it on any cable run longer than 100 m, where the signal weakens.'],
+ ['Type of network','Same campus: LAN. Same city: MAN. Different states or countries: WAN.'],
+ ['Transmission media','Fast and secure within a campus: optical fibre. Hilly region: radio waves. Different continents: satellite link.'],
+ ['Video calls','Protocol: VoIP. Software: Zoom, Teams, Skype.'],
+ ['Device to the Internet','Modem or router connects the LAN to the ISP; a firewall protects it.']
+];
+
+const CTX={
+ A:`<strong>Case study I.</strong> ABC Pvt Ltd is setting up its network in Bengaluru. There are four buildings: Market, Legal, Finance and Sales.<div class="scroll"><table><thead><tr><th>Between buildings</th><th>Distance</th><th>Building</th><th>Computers</th></tr></thead><tbody><tr><td>Market – Finance</td><td>80 m</td><td>Market</td><td>20</td></tr><tr><td>Market – Legal</td><td>180 m</td><td>Legal</td><td>10</td></tr><tr><td>Market – Sales</td><td>100 m</td><td>Finance</td><td>08</td></tr><tr><td>Legal – Sales</td><td>150 m</td><td>Sales</td><td>42</td></tr><tr><td>Legal – Finance</td><td>100 m</td><td></td><td></td></tr><tr><td>Finance – Sales</td><td>50 m</td><td></td><td></td></tr></tbody></table></div>`,
+ B:`<strong>Case study II.</strong> XYZ is a professional consultancy company setting up new offices in Pune, with its head office in London. The Pune campus has three blocks.<div class="scroll"><table><thead><tr><th>Between blocks</th><th>Distance</th><th>Block</th><th>Computers</th></tr></thead><tbody><tr><td>Human Resource – Conference</td><td>110 m</td><td>Human Resource</td><td>25</td></tr><tr><td>Human Resource – Finance</td><td>40 m</td><td>Finance</td><td>120</td></tr><tr><td>Conference – Finance</td><td>80 m</td><td>Conference</td><td>90</td></tr></tbody></table></div>`,
+ C:`<strong>Competency case I.</strong> Samarth is the hardware engineer of "Happy School". He has been given the task of installing a network in the school lab, which has around 40 computers.`,
+ D:`<strong>Competency case II.</strong> Ramanpreet is working on a science project and is searching the web for information. He uses Google Chrome on the school lab computer.`
+};
+
+/* s: section, t: topic, x: context, q, o, a, e, src */
+const T={b:'Network basics',ty:'Types of networks',dv:'Network devices',tp:'Topologies',ws:'Internet & web services',br:'Web browser',su:'Setting up a network'};
+const Q=[
+ {s:'A',t:'dv',q:'Identify the networking device responsible for routing data packets based on their destination addresses.',o:['Modem','Hub','Router','Repeater'],a:2,e:'A router reads the destination IP address and forwards each packet towards its network.',src:'SQP 2025'},
+ {s:'A',t:'tp',q:'In ____ topology, the devices are arranged in the form of multiple branches in a hierarchical manner.',o:['Star','Tree','Mesh','Bus'],a:1,e:'Tree topology has a root node at the top with branches extending downward.',src:'Board 2024'},
+ {s:'A',t:'ty',q:'In which of the following can a LAN be used?',o:['Within an office','Country to country','City to city','All over the world'],a:0,e:'A LAN connects devices within a building or campus, up to about 1 km.',src:'SQP 2025'},
+ {s:'A',t:'ty',q:'Two students in the same class connected their laptops using Bluetooth to work on a group presentation. What kind of network have they formed?',o:['LAN','PAN','MAN','WAN'],a:1,e:'Bluetooth covers about 10 m around a person, so it forms a Personal Area Network.'},
+ {s:'A',t:'ty',q:'Two companies in different states want to exchange information. Which type of network will be used?',o:['PAN','LAN','MAN','WAN'],a:3,e:'Networks spread across states or countries are Wide Area Networks.'},
+ {s:'A',t:'dv',q:'Which device is called a smart hub?',o:['Repeater','Switch','Modem','Gateway'],a:1,e:'A switch sends data only to the destination port, unlike a hub which broadcasts.'},
+ {s:'A',t:'tp',q:'In which topology is each node connected to more than one node, providing an alternate route if a node is busy?',o:['Star','Bus','Mesh','Ring'],a:2,e:'Mesh topology gives multiple paths between nodes.'},
+ {s:'A',t:'dv',q:'Which networking device is used to amplify a signal that becomes weak over a long distance?',o:['Router','Switch','Repeater','Gateway'],a:2,e:'A repeater regenerates and amplifies weak signals.'},
+ {s:'A',t:'tp',q:'Which network topology has a central device that brings all the signals together?',o:['Bus','Star','Ring','Hybrid'],a:1,e:'In a star topology every node connects to a central hub or switch.'},
+ {s:'A',t:'b',q:'The main computer in a network that provides resources to other computers is called the',o:['Client','Server','Hub','Node'],a:1,e:'A server serves requests from clients.'},
+ {s:'A',t:'b',q:'Name the term for a formal description of message formats and the rules two or more machines must follow to exchange those messages.',o:['Topology','Protocol','Bandwidth','Channel'],a:1,e:'A protocol is a set of communication rules, such as HTTP or TCP/IP.'},
+ {s:'A',t:'dv',q:'Which device converts digital signals into analog signals and vice versa?',o:['Hub','Switch','Modem','RJ45'],a:2,e:'MODEM stands for Modulator–Demodulator.'},
+ {s:'A',t:'br',q:'Which of the following is not a web browser?',o:['Opera','Linux','Google Chrome','Mozilla Firefox'],a:1,e:'Linux is an operating system.',src:'Board 2023'},
+ {s:'A',t:'ws',q:'An online discussion group that allows direct live communication is known as',o:['E-mail','Hyperlink','Chat group','Web crawler'],a:2,e:'Chat allows real-time (live) communication.',src:'SQP 2025'},
+
+ {s:'B',t:'dv',q:'Assertion (A): A repeater amplifies the signal. Reason (R): A repeater is an electronic device in a communication channel that increases the power of a signal and retransmits it, allowing it to travel further.',o:['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is not the correct explanation of A','A is true but R is false','A is false but R is true'],a:0,e:'R explains exactly why a repeater amplifies signals.',src:'SQP 2024'},
+ {s:'B',t:'tp',q:'Assertion (A): Mesh topology offers excellent connectivity. Reason (R): In mesh topology, each node is connected to more than one device.',o:['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is not the correct explanation of A','A is true but R is false','A is false but R is true'],a:0,e:'Multiple connections per node give alternate routes, which is why connectivity is excellent.'},
+ {s:'B',t:'dv',q:'Assertion (A): A router is more powerful and intelligent than a hub or switch. Reason (R): It has advanced capabilities as it can analyse data and decide how data is packed and sent to the other network.',o:['Both A and R are true and R is the correct explanation of A','Both A and R are true but R is not the correct explanation of A','A is true but R is false','A is false but R is true'],a:0,e:'A router reads addresses and chooses paths between networks, which makes it the most intelligent of the three.'},
+
+ {s:'C',x:'A',t:'tp',q:'Suggest the best possible topology to be used for the network.',o:['Bus','Ring','Star','Mesh'],a:2,e:'Star topology is reliable and easy to manage, with the server block at the centre.'},
+ {s:'C',x:'A',t:'su',q:'Suggest the most suitable building to place the server.',o:['Market','Legal','Finance','Sales'],a:3,e:'By the 80:20 rule, Sales has the most computers (42), so most traffic stays local.'},
+ {s:'C',x:'A',t:'su',q:'Suggest the placement of the hub/switch.',o:['Only in Sales','Only in Market and Sales','In all buildings','Hub/switch is not needed'],a:2,e:'Each building needs a hub/switch to connect its own computers.'},
+ {s:'C',x:'A',t:'ty',q:'The organisation plans to link its sale counters situated in various parts of the same city. Which type of network will be formed?',o:['LAN','MAN','WAN','PAN'],a:1,e:'A network spread across one city is a Metropolitan Area Network.'},
+ {s:'C',x:'A',t:'su',q:'Which communication medium should be procured for very effective and fast communication between buildings?',o:['Telephone cable','Optical fibre','Ethernet cable','Twisted pair cable'],a:1,e:'Optical fibre gives the highest speed and is immune to interference.'},
+ {s:'C',x:'B',t:'su',q:'Which block is the most appropriate to house the server?',o:['Human Resource','Conference','Finance','Any block'],a:2,e:'Finance has the maximum number of computers (120).'},
+ {s:'C',x:'B',t:'dv',q:'If Human Resource and Conference are connected directly by a cable, which device is needed on that link?',o:['Gateway','Repeater','Modem','Hub'],a:1,e:'The distance is 110 m, over 100 m, so a repeater is needed.'},
+ {s:'C',x:'B',t:'su',q:'What is the best connectivity to connect the Pune office with the head office in London?',o:['Infrared','Ethernet cable','Satellite link','Bluetooth'],a:2,e:'Satellite links cover intercontinental distances.'},
+ {s:'C',x:'B',t:'dv',q:'Which device should be used to connect each computer within a block?',o:['Switch','Modem','Gateway','Repeater'],a:0,e:'A switch connects computers in a LAN and sends data only to the intended computer.'},
+ {s:'C',x:'B',t:'ty',q:'Which type of network is formed by connecting the computers of these three blocks?',o:['PAN','LAN','MAN','WAN'],a:1,e:'All three blocks are on one campus, so they form a LAN.'},
+
+ {s:'D',x:'C',t:'tp',q:'Suggest the most suitable network topology he should use to maximise speed and make each computer independent of network breakdowns.',o:['Bus topology','Star topology','Ring topology','Mesh topology'],a:1,e:'In a star, each computer has its own link to the switch. If one cable fails, only that PC is affected.'},
+ {s:'D',x:'C',t:'dv',q:'To allow data transfer from the server to only the intended computers, which network device is required in the lab?',o:['Switch','Hub','Router','Gateway'],a:0,e:'A switch forwards data only to the destination MAC address; a hub broadcasts to all.'},
+ {s:'D',x:'C',t:'br',q:'Samarth now needs to enable videos and animations to be played in the web browser for the multimedia class. Which browser tool can be used?',o:['Plug-ins','Add-ons','Control Panel','Download settings'],a:1,e:'Add-ons (extensions) add features such as video players to the browser. Plug-ins are mostly for older content.'},
+ {s:'D',x:'C',t:'ws',q:'Students on an exchange programme connect to a classroom in Russia using Skype. Which type of network service is being used?',o:['Instant messaging','E-mail messaging','VoIP','WWW'],a:2,e:'VoIP carries real-time voice and video over the Internet, which is what Skype does.'},
+ {s:'D',x:'C',t:'ws',q:'In the URL https://www.cbse.gov.in/newsite/index.html, label 1 is "https://" and label 2 is "www.cbse.gov.in". Choose the correct option.',o:['1: Domain name, 2: Protocol','1: Protocol, 2: Domain name','1: Domain name, 2: Sub-domain','1: Protocol, 2: Sub-domain'],a:1,e:'https:// is the protocol; www.cbse.gov.in identifies the website, the domain name.'},
+ {s:'D',x:'D',t:'ws',q:'He finds useful information and clicks on the link provided to access the website. The link is actually known as a',o:['Domain name','Web page','URL','IP address'],a:2,e:'A URL is the complete address of a resource on the web.'},
+ {s:'D',x:'D',t:'br',q:'A web cookie is a small piece of data sent from a website and stored in the ____ while the user is browsing.',o:['Web server','User\'s web browser','Router','Search engine'],a:1,e:'Cookies are stored by the browser on the user\'s computer.'},
+ {s:'D',x:'D',t:'ws',q:'The project pages he reads are written in HTML. HTML stands for',o:['Hyper Text Markup Language','High Text Markup Language','Hyper Transfer Markup Language','Hyper Text Manipulation Language'],a:0,e:'HTML is HyperText Markup Language, used to structure web pages.'},
+ {s:'D',x:'D',t:'ws',q:'____ is a protocol (set of rules) used when transmitting files (data) over the World Wide Web.',o:['FTP','HTTP','SMTP','None of these'],a:1,e:'HTTP, HyperText Transfer Protocol, defines how web pages are requested and delivered.'},
+ {s:'D',x:'D',t:'br',q:'Google Chrome is an example of a',o:['Website','Web browser','Web page','Web server'],a:1,e:'Chrome is software used to view web pages, a web browser.'}
+];
+const SECN={A:'MCQ',B:'Assertion–reason',C:'Case-based',D:'Competency-focused'};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('animateMotion').forEach(a=>a.remove());
+
+/* ---------- views ---------- */
+const views=['starter','recap','test','report'];
+function show(v){
+  if(!views.includes(v))v='starter';
+  views.forEach(n=>{$('#v-'+n).hidden=n!==v});
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-v],[data-go]');
+  if(b)show(b.dataset.v||b.dataset.go);
+});
+const h0=location.hash.slice(1);
+show(views.includes(h0)?h0:'starter');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(views.includes(h))show(h)});
+
+/* ---------- starter ---------- */
+const stO=['PAN','LAN','MAN','WAN'];
+$('#stOpts').innerHTML=stO.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+$('#stOpts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  const i=+b.dataset.i;
+  $('#stOpts').querySelectorAll('.opt').forEach((x,j)=>{x.classList.remove('right','wrong');if(j===1)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+  $('#stFb').innerHTML=i===1?'<strong style="color:var(--ok)">Correct.</strong> Devices in one home or building form a Local Area Network.':'<strong style="color:var(--bad)">Not quite.</strong> Your flat is one building, so the Wi‑Fi forms a <strong>LAN</strong>. (PAN is about 10 m around one person, such as Bluetooth.)';
+  $('#trace').classList.add('on');
+});
+
+/* ---------- recap ---------- */
+$('#terms').innerHTML=TERMS.map(([a,b])=>`<div class="tile"><b>${a}</b><p>${b}</p></div>`).join('');
+$('#devs').innerHTML=DEVS.map(([a,b,c])=>`<div class="tile"><b>${a}</b><p>${b}</p><span class="rem">${c}</span></div>`).join('');
+$('#web').innerHTML=WEB.map(([a,b])=>`<div class="tile"><b>${a}</b><p>${b}</p></div>`).join('');
+$('#rules').innerHTML=RULES.map(([a,b])=>`<div class="tile"><b>${a}</b><p>${b}</p></div>`).join('');
+
+function topoSvg(k){
+  let N=[],L=[],C=[];
+  if(k==='Star'){N=[[150,40],[255,85],[255,165],[150,195],[45,165],[45,85]];C=[150,115];L=N.map(p=>[C,p]);}
+  if(k==='Bus'){const xs=[40,100,160,220,260];N=xs.map((x,i)=>[x,i%2?160:60]);L=[[[20,110],[280,110]],...N.map(p=>[[p[0],110],p])];}
+  if(k==='Ring'){N=[0,1,2,3,4,5].map(i=>[150+90*Math.cos(i*Math.PI/3-Math.PI/2),110+85*Math.sin(i*Math.PI/3-Math.PI/2)]);L=N.map((p,i)=>[p,N[(i+1)%6]]);}
+  if(k==='Mesh'){N=[0,1,2,3,4].map(i=>[150+95*Math.cos(i*2*Math.PI/5-Math.PI/2),115+90*Math.sin(i*2*Math.PI/5-Math.PI/2)]);for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)L.push([N[i],N[j]]);}
+  if(k==='Tree'){C=[150,30];const m=[[85,100],[215,100]];const l=[[45,180],[115,180],[185,180],[255,180]];N=[...m,...l];L=[[C,m[0]],[C,m[1]],[m[0],l[0]],[m[0],l[1]],[m[1],l[2]],[m[1],l[3]]];}
+  const line=L.map(([a,b])=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`).join('');
+  const cir=N.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13"/>`).join('');
+  const ctr=C.length?`<circle class="c" cx="${C[0]}" cy="${C[1]}" r="16"/>`:'';
+  return line+cir+ctr;
+}
+function setTopo(k){
+  const t=TOPO[k];
+  $('#topoSvg').innerHTML=topoSvg(k);
+  $('#topoSvg').setAttribute('aria-label',k+' topology diagram');
+  $('#topoTxt').innerHTML=`<h3>${k} topology</h3><p>${t.d}</p><div class="g2" style="gap:14px"><div><b style="color:var(--ok)">Advantages</b><ul class="tick">${t.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b style="color:var(--bad)">Disadvantages</b><ul class="tick">${t.c.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+  $('#topoBtns').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+}
+$('#topoBtns').innerHTML=Object.keys(TOPO).map(k=>`<button data-k="${k}" aria-pressed="false">${k}</button>`).join('');
+$('#topoBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTopo(b.dataset.k)});
+setTopo('Star');
+
+$('#url').innerHTML=URLP.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p[0]}</button>`).join('');
+$('#url').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=URLP[+b.dataset.i];
+  $('#url').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#urlInfo').innerHTML=`<strong>${p[1]}</strong>: ${p[2]}`;});
+
+/* ---------- test ---------- */
+let st={name:'',cls:'',roll:'',ans:[],i:0,t0:0,t1:0,done:false};
+$('#whoForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#nm').value.trim();if(!n){$('#nm').focus();return}
+  st={name:n,cls:$('#cls').value.trim(),roll:$('#roll').value.trim(),ans:Array(Q.length).fill(null),i:0,t0:Date.now(),t1:0,done:false};
+  $('#testStart').hidden=true;$('#testRun').hidden=false;renderQ();
+});
+function renderQ(){
+  const q=Q[st.i];
+  $('#qSec').textContent='Section '+q.s+' · '+SECN[q.s];
+  $('#qCount').textContent='Question '+(st.i+1)+' of '+Q.length;
+  $('#qBar').style.width=((st.i+1)/Q.length*100)+'%';
+  $('#qCtx').innerHTML=q.x?`<div class="ctx">${CTX[q.x]}</div>`:'';
+  $('#qText').textContent=(st.i+1)+'. '+q.q;
+  $('#qSrc').textContent=q.src?'['+q.src+']':'';
+  $('#qOpts').innerHTML=q.o.map((o,j)=>`<button class="opt${st.ans[st.i]===j?' sel':''}" role="radio" aria-checked="${st.ans[st.i]===j}" data-j="${j}">(${'ABCD'[j]}) ${esc(o)}</button>`).join('');
+  $('#prev').disabled=st.i===0;
+  $('#next').textContent=st.i===Q.length-1?'Submit test':'Next';
+  $('#qWarn').textContent='';
+  $('#dots').innerHTML=Q.map((_,k)=>`<button data-k="${k}" class="${st.ans[k]!==null?'a':''}${k===st.i?' cur':''}" aria-label="Question ${k+1}">${k+1}</button>`).join('');
+}
+$('#qOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;st.ans[st.i]=+b.dataset.j;renderQ()});
+$('#prev').addEventListener('click',()=>{if(st.i>0){st.i--;renderQ()}});
+let warned=false;
+$('#next').addEventListener('click',()=>{
+  if(st.i<Q.length-1){st.i++;warned=false;renderQ();return}
+  const left=st.ans.filter(a=>a===null).length;
+  if(left&&!warned){warned=true;$('#qWarn').textContent=left+' unanswered. Press Submit again to finish anyway.';return}
+  finish();
+});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.i=+b.dataset.k;renderQ()}});
+
+/* ---------- results ---------- */
+function tier(p){
+  if(p>=90)return{n:'Network Architect',c:'#c9971c',m:'Outstanding. You can design a network from scratch. Help a classmate with their weak areas.'};
+  if(p>=75)return{n:'Router Pro',c:'#2e6f8e',m:'Very good. You find the right path most of the time. Revise the focus areas below to reach the top badge.'};
+  if(p>=50)return{n:'Switch Specialist',c:'#b5651d',m:'Good effort. Your basics are in place. Re-read the recap cards for your focus areas and retake the test.'};
+  return{n:'Packet Explorer',c:'#5d6d75',m:'You have started the journey. Go through the recap again, especially the focus areas, then retake the test.'};
+}
+let R=null;
+function finish(){
+  st.t1=Date.now();st.done=true;
+  const ok=Q.map((q,i)=>st.ans[i]===q.a);
+  const sc=ok.filter(Boolean).length;
+  const pct=Math.round(sc/Q.length*100);
+  const sec={},top={};
+  Q.forEach((q,i)=>{(sec[q.s]??={c:0,n:0});sec[q.s].n++;if(ok[i])sec[q.s].c++;(top[q.t]??={c:0,n:0});top[q.t].n++;if(ok[i])top[q.t].c++;});
+  const mins=Math.max(1,Math.round((st.t1-st.t0)/60000));
+  R={ok,sc,pct,sec,top,mins,tier:tier(pct),date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+  renderReport();show('report');
+  $('#testStart').hidden=false;$('#testRun').hidden=true;
+}
+function barRows(obj,labels){
+  return Object.entries(obj).map(([k,v])=>{const p=Math.round(v.c/v.n*100);const col=p>=75?'var(--ok)':p>=50?'var(--sl)':'var(--bad)';
+    return `<span>${labels[k]}</span><span class="t"><i style="width:${p}%;background:${col}"></i></span><span><strong>${v.c}</strong>/${v.n}</span>`}).join('');
+}
+let filt='w';
+function renderList(){
+  $('#rList').innerHTML=Q.map((q,i)=>{
+    if(filt==='w'&&R.ok[i])return'';
+    const a=st.ans[i];
+    return `<div class="rv"><div><span class="mk ${R.ok[i]?'y':'n'}">${R.ok[i]?'Correct':'Incorrect'}</span> · <span class="note">${SECN[q.s]} · ${T[q.t]}</span></div><div style="font-weight:600;margin-top:4px">${i+1}. ${esc(q.q)}</div><div class="ya">Your answer: ${a===null?'<em>not answered</em>':esc(q.o[a])} · Correct: <strong>${esc(q.o[q.a])}</strong></div><div class="ex">${esc(q.e)}</div></div>`;
+  }).join('')||'<p>No incorrect answers. Well done!</p>';
+}
+document.querySelector('.fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;document.querySelectorAll('.fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
+function weak(){return Object.entries(R.top).filter(([k,v])=>v.c/v.n<0.6).map(([k])=>T[k])}
+function renderReport(){
+  $('#noRep').hidden=true;$('#rep').hidden=false;
+  $('#rWho').textContent=[st.name,st.cls,st.roll&&('Roll '+st.roll),R.date,R.mins+' min'].filter(Boolean).join(' · ');
+  $('#rScore').innerHTML=`${R.sc}<small> / ${Q.length} · ${R.pct}%</small>`;
+  $('#rTitle').textContent='Badge earned: '+R.tier.n;$('#rTitle').style.color=R.tier.c;
+  $('#rMsg').textContent=R.tier.m;
+  $('#rSec').innerHTML=barRows(R.sec,SECN);
+  $('#rTop').innerHTML=barRows(R.top,T);
+  const w=weak();
+  $('#focus').innerHTML=w.length?`<div class="err"><b>Focus areas:</b> ${w.map(esc).join(', ')}. Re-read these recap cards before your exam.</div>`:`<div class="err" style="border-color:var(--ok)"><b style="color:var(--ok)">No weak topics.</b> You scored 60% or more in every topic.</div>`;
+  filt='w';document.querySelectorAll('.fil button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='w'));
+  renderList();
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(drawBadge);
+}
+
+/* ---------- badge ---------- */
+function drawBadge(){
+  const c=$('#badgeC'),x=c.getContext('2d'),W=900,col=R.tier.c;
+  x.clearRect(0,0,W,W);
+  const hex=(r)=>{x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;x.lineTo(450+r*Math.cos(a),400+r*Math.sin(a))}x.closePath()};
+  x.fillStyle='#ffffff';hex(380);x.fill();
+  x.fillStyle=col;hex(360);x.fill();
+  x.fillStyle='rgba(255,255,255,.14)';hex(300);x.fill();
+  // star topology icon
+  const cx=450,cy=250;x.strokeStyle='#fff';x.lineWidth=7;
+  const pts=[0,1,2,3,4,5].map(i=>[cx+95*Math.cos(i*Math.PI/3),cy+70*Math.sin(i*Math.PI/3)]);
+  pts.forEach(p=>{x.beginPath();x.moveTo(cx,cy);x.lineTo(p[0],p[1]);x.stroke()});
+  pts.forEach(p=>{x.beginPath();x.arc(p[0],p[1],16,0,7);x.fillStyle='#fff';x.fill()});
+  x.beginPath();x.arc(cx,cy,26,0,7);x.fillStyle='#e3120b';x.fill();x.lineWidth=6;x.stroke();
+  x.fillStyle='#fff';x.textAlign='center';
+  x.font='700 64px "Source Serif 4", Georgia, serif';
+  fitText(x,R.tier.n,450,410,560,64,'700 %spx "Source Serif 4", Georgia, serif');
+  x.font='600 30px Inter, sans-serif';x.fillText('Computer Networks · Revision',450,460);
+  x.font='700 52px Inter, sans-serif';x.fillText(R.sc+' / '+Q.length+'  ('+R.pct+'%)',450,535);
+  // ribbon
+  x.fillStyle='#e3120b';x.beginPath();x.moveTo(110,640);x.lineTo(790,640);x.lineTo(830,700);x.lineTo(790,760);x.lineTo(110,760);x.lineTo(70,700);x.closePath();x.fill();
+  x.fillStyle='#fff';fitText(x,st.name,450,718,620,48,'700 %spx Inter, sans-serif');
+  x.fillStyle='#6b7a82';x.font='500 26px Inter, sans-serif';
+  x.fillText([st.cls,R.date].filter(Boolean).join(' · '),450,815);
+  x.fillText('Class XII Informatics Practices',450,852);
+}
+function fitText(x,t,X,Y,maxW,size,f){let s=size;do{x.font=f.replace('%s',s);s-=2}while(x.measureText(t).width>maxW&&s>18);x.fillText(t,X,Y)}
+
+/* ---------- downloads ---------- */
+let dl=null;
+const fname=s=>(s||'student').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'_')||'student';
+function note(t){$('#dlNote').textContent=t}
+if(window.claude&&claude.use){claude.use('downloads').then(d=>{dl=d;if(!d)note('Downloads are not available in this view. Open the page in Claude, or take a screenshot of your badge.')}).catch(()=>{})}
+const inClaude=!!(window.claude&&claude.use);
+async function save(filename,data){
+  if(!inClaude){
+    const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
+    const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);note('Saved '+filename+'.');return;
+  }
+  if(!dl){note('Downloads are not available in this view. Open the page in Claude, or take a screenshot of your badge.');return}
+  try{await dl.save({filename,data});note('Saved '+filename+'.')}
+  catch(e){note(e&&e.code==='declined'?'Download cancelled.':'Could not save the file'+(e&&e.message?': '+e.message:'.'))}
+}
+$('#dlBadge').addEventListener('click',()=>{
+  $('#badgeC').toBlob(b=>{if(b)save('Badge_'+fname(st.name)+'.png',b)},'image/png');
+});
+$('#dlRep').addEventListener('click',()=>{
+  if(!window.jspdf){note('The PDF tool did not load. Check your connection and reload.');return}
+  save('Report_'+fname(st.name)+'.pdf',buildPdf());
+});
+$('#retake').addEventListener('click',()=>{show('test');$('#nm').value=st.name;$('#cls').value=st.cls;$('#roll').value=st.roll});
+
+const asc=s=>String(s).replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/·/g,'|').replace(/[^\x20-\x7E]/g,'');
+function buildPdf(){
+  const {jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'}),W=595,M=44;let y=0;
+  const need=h=>{if(y+h>800){d.addPage();y=50}};
+  d.setFillColor(227,18,11);d.rect(0,0,W,78,'F');
+  d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(20);d.text('Computer Networks - Revision Test Report',M,36);
+  d.setFont('helvetica','normal');d.setFontSize(11);d.text('Sharjah Indian School Br, Juwaiza  |  Class XII Informatics Practices  |  Chapter 5',M,58);
+  d.setTextColor(18);y=110;
+  d.setFontSize(12);
+  [['Name',st.name],['Class & section',st.cls||'-'],['Roll no.',st.roll||'-'],['Date',R.date],['Time taken',R.mins+' min']].forEach(([a,b])=>{d.setFont('helvetica','bold');d.text(a+':',M,y);d.setFont('helvetica','normal');d.text(asc(b),M+105,y);y+=19});
+  d.addImage($('#badgeC').toDataURL('image/png'),'PNG',W-M-150,92,150,150);
+  y+=14;d.setFont('helvetica','bold');d.setFontSize(34);d.text(R.sc+' / '+Q.length+'  ('+R.pct+'%)',M,y);
+  y+=26;d.setFontSize(15);const rgb=hexRgb(R.tier.c);d.setTextColor(rgb[0],rgb[1],rgb[2]);d.text('Badge: '+R.tier.n,M,y);d.setTextColor(18);
+  y+=18;d.setFont('helvetica','normal');d.setFontSize(11);d.splitTextToSize(asc(R.tier.m),W-2*M-160).forEach(l=>{d.text(l,M,y);y+=15});
+  y=Math.max(y,262)+16;
+  const tbl=(title,obj,lab)=>{need(40);d.setFont('helvetica','bold');d.setFontSize(13);d.text(title,M,y);y+=16;d.setFontSize(11);
+    Object.entries(obj).forEach(([k,v])=>{need(20);const p=v.c/v.n;d.setFont('helvetica','normal');d.text(asc(lab[k]),M,y);
+      d.setFillColor(227,236,240);d.rect(M+170,y-9,250,11,'F');
+      const c=p>=.75?[29,122,76]:p>=.5?[46,111,142]:[192,23,14];d.setFillColor(c[0],c[1],c[2]);d.rect(M+170,y-9,250*p,11,'F');
+      d.text(v.c+'/'+v.n+'  ('+Math.round(p*100)+'%)',M+430,y);y+=18});y+=10};
+  tbl('Section scores',R.sec,SECN);
+  tbl('Topic-wise performance',R.top,T);
+  const w=weak();need(40);d.setFont('helvetica','bold');d.setFontSize(13);d.text('Focus areas',M,y);y+=16;d.setFont('helvetica','normal');d.setFontSize(11);
+  d.splitTextToSize(w.length?asc(w.join(', '))+'. Re-read these topics and retake the test.':'No weak topics: 60% or more in every topic.',W-2*M).forEach(l=>{d.text(l,M,y);y+=15});
+  y+=12;need(40);d.setFont('helvetica','bold');d.setFontSize(13);d.text('Questions to revisit',M,y);y+=16;
+  const wrong=Q.map((q,i)=>[q,i]).filter(([q,i])=>!R.ok[i]);
+  if(!wrong.length){d.setFont('helvetica','normal');d.setFontSize(11);d.text('None - every answer was correct.',M,y);y+=15}
+  wrong.forEach(([q,i])=>{
+    d.setFontSize(10.5);d.setFont('helvetica','bold');
+    const ql=d.splitTextToSize(asc((i+1)+'. '+q.q),W-2*M);
+    d.setFont('helvetica','normal');
+    const al=d.splitTextToSize(asc('Your answer: '+(st.ans[i]===null?'not answered':q.o[st.ans[i]])+'   |   Correct: '+q.o[q.a]),W-2*M-12);
+    const el=d.splitTextToSize(asc(q.e),W-2*M-12);
+    need((ql.length+al.length+el.length)*13+10);
+    d.setFont('helvetica','bold');ql.forEach(l=>{d.text(l,M,y);y+=13});
+    d.setFont('helvetica','normal');d.setTextColor(192,23,14);al.forEach(l=>{d.text(l,M+12,y);y+=13});
+    d.setTextColor(90);el.forEach(l=>{d.text(l,M+12,y);y+=13});d.setTextColor(18);y+=8;
+  });
+  const n=d.getNumberOfPages();for(let p=1;p<=n;p++){d.setPage(p);d.setFontSize(9);d.setTextColor(120);d.text('Teacher: Ramya T M  |  Page '+p+' of '+n,M,825)}
+  return d.output('blob');
+}
+function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16,(n>>8)&255,n&255]}
+}
+</script>
+</body>
+</html>
